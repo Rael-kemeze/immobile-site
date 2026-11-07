@@ -1,0 +1,4 @@
+Déposez ici les vraies photos des annonces affichées dans le téléphone du hero :
+  studio.jpg, villa.jpg, chambre.jpg, terrain.jpg, maison.jpg, bureau.jpg
+Format conseillé : JPG/WebP, environ 400x300 px, moins de 60 Ko chacune.
+Tant qu'une photo est absente, l'icône provisoire s'affiche. Les noms se modifient dans config.php ($LISTINGS).

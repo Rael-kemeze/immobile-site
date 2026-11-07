@@ -1,0 +1,79 @@
+/* IMMOBILE — styles personnalisés (Tailwind gère le reste) */
+/* Variables de couleurs de la marque */
+:root{--primary:#0F6B3F;--accent:#F59E0B;--bg:#F8FAF8;--muted:#6B7280}
+/* Décalage pour que la barre fixe ne cache pas les titres lors du défilement */
+html{scroll-padding-top:72px}
+/* Accessibilité : contour visible au clavier */
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* Barre de navigation : fond flou une fois la page défilée */
+#navbar.scrolled{background:rgba(248,250,248,.8);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+#navbar a[data-nav].active{color:var(--primary);font-weight:700}
+/* Boutons : principal (vert), secondaire (contour), accent (orange), blanc */
+.btn-primary,.btn-secondary,.btn-accent,.btn-white{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:.8rem;font-weight:700;transition:transform .2s,box-shadow .2s}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,107,63,.3)}
+.btn-secondary{background:#fff;color:var(--primary);border:2px solid var(--primary)}
+.btn-accent{background:var(--accent);color:#1A1A1A}.btn-white{background:#fff;color:var(--primary);padding:1rem 2rem}
+.btn-primary svg,.btn-secondary svg{width:18px;height:18px}
+/* Section d'accueil : léger dégradé radial vert */
+.hero{background:radial-gradient(ellipse at 70% 20%,rgba(15,107,63,.1),transparent 60%)}
+/* Espacement des sections et titres de section */
+.section{padding:5rem 0}.h2{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(1.7rem,4vw,2.4rem)}
+/* Menu mobile et bouton hamburger (se transforme en croix) */
+#burger{display:flex;flex-direction:column;gap:5px}#burger span{width:24px;height:2px;background:#1A1A1A;transition:.3s}
+#burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}#burger.open span:nth-child(2){opacity:0}#burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#mobileMenu{display:grid;gap:.25rem;padding:0 1rem;background:var(--bg);max-height:0;overflow:hidden;transition:max-height .35s,padding .35s}
+#mobileMenu.open{max-height:360px;padding:1rem}#mobileMenu a{padding:.6rem 0;font-weight:600}
+/* Maquette du téléphone */
+.phone{width:280px;border:10px solid #1A1A1A;border-radius:2.5rem;background:#fff;box-shadow:0 30px 60px rgba(15,107,63,.25);transform-style:preserve-3d;transition:transform .15s}
+.phone-screen{padding:1rem;height:520px;overflow:hidden;background:var(--bg);border-radius:1.8rem}
+.mini-card{background:#fff;border-radius:.7rem;padding:.4rem;font-size:.7rem;display:grid;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.mini-img{height:64px;border-radius:.5rem;background:hsl(var(--h) 45% 88%);display:grid;place-items:center;color:var(--primary);margin-bottom:.3rem}
+/* Photo réelle d'une annonce dans le téléphone */
+.mini-img.photo{height:84px;padding:0;overflow:hidden}.mini-img.photo img{width:100%;height:100%;object-fit:cover}
+.mini-card small{color:var(--muted)}.mini-card span{color:var(--primary);font-weight:700}
+@media(min-width:1100px){.phone{width:320px}}
+/* Bande défilante des villes */
+.marquee{overflow:hidden;background:var(--primary);color:#fff;padding:.9rem 0;font-family:'Plus Jakarta Sans';font-weight:700}
+.marquee-track{display:flex;width:max-content;will-change:transform}.marquee-track span{padding:0 1.5rem}.marquee-track span::after{content:'•';margin-left:3rem;color:var(--accent)}
+/* Cartes (fonctionnalités, tarifs, avis) et animation d'apparition */
+.card{background:#fff;border:1px solid #e5ebe6;border-radius:1rem;padding:1.5rem;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(15,107,63,.12)}
+.icon{display:grid;place-items:center;width:48px;height:48px;border-radius:.8rem;background:rgba(15,107,63,.1);color:var(--primary)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+/* Étapes « Comment ça marche » : ligne de liaison visible dès 700px */
+.steps{position:relative;display:grid;gap:2rem;text-align:center}.steps-line{display:none}
+.step-dot{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 1rem;border-radius:50%;background:var(--primary);color:#fff;position:relative;z-index:1}
+@media(min-width:700px){.steps{grid-template-columns:repeat(3,1fr)}.steps-line{display:block;position:absolute;top:32px;left:16%;right:16%;height:3px;background:#dfe7e1}.steps-line i{display:block;height:100%;width:0;background:var(--accent)}}
+/* Carrousel de l'application : visuel provisoire (.shot) ou vraie capture (.shot-img) */
+.shot{height:340px;border-radius:1.2rem;background:linear-gradient(135deg,var(--primary),#0b4d2d);color:#fff;display:grid;place-content:center;justify-items:center;gap:.5rem;text-align:center;padding:1rem}
+.shot svg{width:48px;height:48px}.shot b{font:800 1.4rem 'Plus Jakarta Sans'}.shot-img{padding:0;background:#fff;border:1px solid #e5ebe6;overflow:hidden}.shot-img img{width:100%;height:100%;object-fit:contain}
+.swiper-pagination-bullet-active{background:var(--primary)!important}
+/* Tarifs : badge POPULAR, interrupteur du mode lancement gratuit */
+.plan{display:flex;flex-direction:column;position:relative}.plan-pop{border:2px solid var(--primary)}
+.pop{position:absolute;top:-12px;right:1rem;background:var(--accent);font-size:.7rem;font-weight:800;padding:.2rem .6rem;border-radius:999px}
+.toggle{display:flex;justify-content:center;align-items:center;gap:.7rem;margin-top:1.5rem;font-weight:600;cursor:pointer}
+.toggle input{position:absolute;opacity:0}.toggle span{width:44px;height:24px;border-radius:99px;background:#cbd5d0;position:relative;transition:.25s}
+.toggle span::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.25s}
+.toggle input:checked+span{background:var(--primary)}.toggle input:checked+span::after{transform:translateX(20px)}.toggle input:focus-visible+span{outline:3px solid var(--accent)}
+.price.struck{text-decoration:line-through;opacity:.4}
+/* FAQ : accordéon */
+.faq{border-bottom:1px solid #e5ebe6}.faq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;text-align:left;padding:1.1rem 0;font-weight:600}
+.faq button svg{transition:transform .3s}.faq button[aria-expanded=true] svg{transform:rotate(180deg)}
+.faq-body{height:0;overflow:hidden;transition:height .35s}.faq-body p{padding-bottom:1.1rem;color:var(--muted)}
+.field{width:100%;border:1px solid #d5ddd7;border-radius:.7rem;padding:.8rem 1rem;background:#fff}
+/* Pied de page : boutons réseaux sociaux */
+.soc{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1)}.soc svg{width:18px}
+/* Fenêtre de paiement */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:1rem}.modal[hidden]{display:none}
+.modal-box{position:relative;background:#fff;border-radius:1.2rem;padding:1.8rem;max-width:420px;width:100%}.modal-close{position:absolute;top:.6rem;right:1rem;font-size:1.8rem}
+.pay-num{display:flex;justify-content:space-between;padding:.8rem 1rem;border-radius:.7rem}
+/* Démo web : application dans un cadre de téléphone */
+.demo-wrap{position:relative;display:grid;justify-items:center;gap:.8rem}
+.demo-phone{position:relative;width:min(390px,92vw);height:min(780px,78vh);border:10px solid #1A1A1A;border-radius:2.5rem;overflow:hidden;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.demo-phone iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .3s}.demo-phone iframe.ready{opacity:1}
+.demo-loading{position:absolute;inset:0;display:grid;place-content:center;gap:.4rem;text-align:center;font-weight:700;color:var(--primary);padding:1rem}.demo-loading small{font-weight:500;color:var(--muted)}
+.demo-close{position:absolute;top:-.4rem;right:-2.2rem;width:2.2rem;height:2.2rem;border-radius:50%;background:#fff;font-size:1.6rem;line-height:1;display:grid;place-items:center}
+.demo-note{color:#fff;font-size:.85rem;text-align:center;max-width:390px}
+@media(max-width:480px){.demo-close{right:.2rem;top:-2.4rem}}
+/* Respect de la préférence « réduire les animations » */
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}

@@ -1,0 +1,4 @@
+Déposez ici les vraies captures d'écran de l'application :
+  home.png (accueil), detail.png (détail), publish.png (publier), premium.png (premium)
+Elles remplacent automatiquement les visuels provisoires du carousel.
+Les chemins se modifient dans config.php (tableau $SCREENS).
